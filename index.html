@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observabilidade própria, vitrine</title>
+<meta name="description" content="Registro, painel de status e um vigia do banco, feitos em casa.">
+<meta name="theme-color" content="#1C1712">
+<meta property="og:title" content="Observabilidade própria">
+<meta property="og:description" content="Registro, painel de status e um vigia do banco, feitos em casa.">
+<meta property="og:image" content="https://arturgabriel153.github.io/Observabilidade-Showcase/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--cor:#5CCB8F">
+<header class="topo"><a href="https://portifolio-pessoal-puce-chi.vercel.app">Artur Gabriel</a><a href="https://github.com/ArturGabriel153/Observabilidade-Showcase">GitHub</a></header>
+<main>
+<section class="abre">
+<p class="sit"><i></i>Em operação</p>
+<h1>Observabilidade própria</h1>
+<p class="frase">Registro, painel de status e um vigia do banco, feitos em casa.</p>
+<p class="bts"><a class="bt cheio" href="#telas">Ver as telas</a><a class="bt" href="https://portifolio-pessoal-puce-chi.vercel.app">Portfólio</a></p>
+<img class="capa" src="imagens/01.jpg" width="1800" height="1012" alt="Observabilidade própria: Sites testados de ponta a ponta">
+</section>
+<section class="dois"><div><h2>O problema</h2><p>Servidor próprio não tem o painel bonito da nuvem. Sem vigia, um backup parado, um certificado vencendo ou um erro repetido só aparecem quando alguém reclama.</p></div><div><h2>A solução</h2><p>Três peças pequenas. O Registro lê os logs e agrupa erros, o Painel de Status testa cada sistema de ponta a ponta e o Database Guardian audita o PostgreSQL. Tudo termina numa TV na parede.</p></div></section>
+<dl class="nums"><div><dd>111</dd><dt>verificações no banco</dt></div><div><dd>30 min</dd><dt>entre auditorias</dt></div><div><dd>60 s</dd><dt>entre sondas</dt></div><div><dd>3</dd><dt>cópias em lugares diferentes</dt></div></dl>
+<section><h2>O que ele faz</h2><div class="rec"><div><h3>Sonda de ponta a ponta</h3><p>Testa pela internet, pela rede interna, o site e a API de cada sistema.</p></div><div><h3>Erros agrupados</h3><p>A mesma falha repetida vira uma linha com contagem, não mil linhas.</p></div><div><h3>Quem usou</h3><p>Pessoas e ações das últimas 24 horas.</p></div><div><h3>Vigia do banco</h3><p>Permissões, conexões, backups e regras de negócio conferidos a cada 30 minutos.</p></div><div><h3>Backups à vista</h3><p>Três cópias em lugares diferentes, com a idade de cada uma.</p></div><div><h3>Energia</h3><p>Quedas de luz e dias sem interrupção.</p></div></div></section>
+<section><h2>O caminho</h2><ol class="fluxo"><li>Sondas e logs</li><li>Agrupamento</li><li>Regra de gravidade</li><li>Pendência na TV</li><li>Marcado como visto</li></ol></section>
+<section id="telas"><h2>Telas</h2><p class="nota">Telas do próprio sistema, com dados fictícios. Clique para ampliar.</p><div class="gal"><figure class=""><a href="imagens/02.jpg" data-i="0"><img src="imagens/02.jpg" width="1800" height="1012" alt="Recursos do servidor e internet" loading="lazy"></a><figcaption>Recursos do servidor e internet</figcaption></figure><figure class=""><a href="imagens/03.jpg" data-i="1"><img src="imagens/03.jpg" width="1800" height="364" alt="Erros agrupados, com o que já parou em segundo plano" loading="lazy"></a><figcaption>Erros agrupados, com o que já parou em segundo plano</figcaption></figure><figure class=""><a href="imagens/04.jpg" data-i="2"><img src="imagens/04.jpg" width="1800" height="567" alt="Quem usou e quedas" loading="lazy"></a><figcaption>Quem usou e quedas</figcaption></figure><figure class=""><a href="imagens/05.jpg" data-i="3"><img src="imagens/05.jpg" width="1800" height="557" alt="Energia e alertas" loading="lazy"></a><figcaption>Energia e alertas</figcaption></figure></div></section>
+<section><h2>Decisões de projeto</h2><div class="dec"><div><h3>Somente leitura por construção</h3><p>O Guardian roda dentro de transação que o próprio banco impede de escrever. Um vigia não pode causar o problema que procura.</p></div><div><h3>Erro parado não chama atenção</h3><p>O que não se repete há duas horas continua na lista, mas sai do destaque. Painel que grita sempre deixa de ser lido.</p></div><div><h3>Intervalo que encurta</h3><p>Normalmente a sonda roda a cada 60 segundos. Havendo falha, passa a conferir a cada 5, e a duração da queda fica precisa.</p></div></div></section>
+<section><h2>Tecnologias</h2><ul class="stack"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>SQL</li><li>Bash</li><li>cron</li><li>Docker</li><li>Proxmox</li></ul></section>
+</main>
+<footer><p>O código do sistema é privado. Esta página mostra o trabalho sem expor dados de ninguém.</p><p>Projeto e desenvolvimento: <a href="https://portifolio-pessoal-puce-chi.vercel.app">Artur Gabriel</a></p></footer>
+<dialog id="zoom"><button type="button" aria-label="Fechar">Fechar</button><img alt=""></dialog>
+<script src="main.js"></script>
+</body>
+</html>
